@@ -1,122 +1,92 @@
-
-/* jQuery Pre loader
- -----------------------------------------------*/
-$(window).load(function () {
-  $('.preloader').fadeOut(1000); // set duration in brackets
-});
-
-
-/* HTML document is loaded. DOM is ready. 
+/* Préchargeur
 -------------------------------------------*/
-$(document).ready(function () {
-
-  /* template navigation
-  -----------------------------------------------*/
-  var navHeight = $('.navbar-fixed-top').outerHeight();
-  $('.main-navigation').onePageNav({
-    scrollThreshold: 0.2,
-    scrollOffset: navHeight,
-    filter: ':not(.external)',
-    changeHash: true
-  });
-
-  /* Navigation visible on Scroll */
-  mainNav();
-  $(window).scroll(function () {
-    mainNav();
-  });
-
-  function mainNav() {
-    var top = (document.documentElement && document.documentElement.scrollTop) || document.body.scrollTop;
-    if (top > 40) $('.sticky-navigation').stop().animate({
-      "opacity": '1',
-      "top": '0'
-    });
-    else $('.sticky-navigation').stop().animate({
-      "opacity": '0',
-      "top": '-75'
-    });
-  }
-
-
-  /* Hide mobile menu after clicking on a link
-   -----------------------------------------------*/
-  $('.navbar-collapse a').click(function () {
-    $(".navbar-collapse").collapse('hide');
-  });
-
-
-  /*  smoothscroll
-  ----------------------------------------------*/
-  $(function () {
-    $('.navbar-default a, #home a, #overview a').bind('click', function (event) {
-      var $anchor = $(this);
-      $('html, body').stop().animate({
-        scrollTop: $($anchor.attr('href')).offset().top - 49
-      }, 1000);
-      event.preventDefault();
-    });
-  });
-
-
-  /* Parallax section
-     -----------------------------------------------*/
-  function initParallax() {
-    $('#home').parallax("100%", 0.1);
-    $('#overview').parallax("100%", 0.3);
-    $('#team').parallax("100%", 0.2);
-    $('#adhesion').parallax("100%", 0.3);
-    $('#calendar').parallax("100%", 0.1);
-    $('#contact').parallax("100%", 0.2);
-    $('#testimonial').parallax("100%", 0.2);
-
-  }
-  initParallax();
-
-
-  /* home slider section
- -----------------------------------------------*/
-  $(function () {
-    const imagePaths = [
-      "images/home-bg-slider-img1-1920.webp",
-      "images/home-bg-slider-img2-1920.webp",
-      "images/home-bg-slider-img3-1920.webp"
-    ];
-  
-    const imageAlts = [
-      "Salle d'entraînement équipée pour les sports de combat",
-      "Formation aux gestes de premiers secours sur un mannequin",
-      "Participants à une séance de préparation physique"
-    ];
-  
-    $('#home').on('backstretch.after', function (event, instance, index) {
-      $(this).find('.backstretch img').attr('alt', imageAlts[index]);
-    }).backstretch(imagePaths, {
-      duration: 5000,
-      fade: 750
-    });
-  });
-
-
-  /* Owl Carousel
-  -----------------------------------------------*/
-  $(document).ready(function () {
-    $("#owl-testimonial").owlCarousel({
-      autoPlay: 6000,
-      items: 1,
-      itemsDesktop: [1199, 1],
-      itemsDesktopSmall: [979, 1],
-      itemsTablet: [768, 1],
-      itemsTabletSmall: false,
-      itemsMobile: [479, 1],
-    });
-  });
-
-
-  /* wow
-  -------------------------------*/
-  new WOW({ mobile: false,
-    offset: 50 }).init();
-
+$(window).on('load', function () {
+  $('.preloader').fadeOut(1000);
 });
 
+
+/* Surligne « Contact » en bas de page : la section est trop courte pour que
+   le scrollspy de Bootstrap la détecte toujours
+-------------------------------------------*/
+$(window).on('load', function () {
+  $(window).on('scroll', function () {
+    var bottom = document.documentElement.scrollHeight - window.innerHeight;
+    if ($(window).scrollTop() >= bottom - 2) {
+      $('body').data('bs.scrollspy').activate('#contact');
+    }
+  });
+});
+
+
+$(function () {
+
+  /* Navigation visible au défilement
+  -----------------------------------------------*/
+  function mainNav() {
+    var visible = $(window).scrollTop() > 40;
+    $('.sticky-navigation').stop().animate({
+      opacity: visible ? 1 : 0,
+      top: visible ? 0 : -75
+    });
+  }
+  mainNav();
+  $(window).on('scroll', mainNav);
+
+
+  /* Ferme le menu mobile après un clic sur un lien
+  -----------------------------------------------*/
+  $('.navbar-collapse a').on('click', function () {
+    $('.navbar-collapse').collapse('hide');
+  });
+
+
+  /* Défilement fluide vers les sections
+  -----------------------------------------------*/
+  $('.navbar-default a, #home a, #overview a').on('click', function (event) {
+    event.preventDefault();
+    $('html, body').stop().animate({
+      scrollTop: $($(this).attr('href')).offset().top - 49
+    }, 1000);
+  });
+
+
+  /* Diaporama de l'accueil
+  -----------------------------------------------*/
+  const imagePaths = [
+    'images/home-bg-slider-img1-1920.webp',
+    'images/home-bg-slider-img2-1920.webp',
+    'images/home-bg-slider-img3-1920.webp'
+  ];
+
+  const imageAlts = [
+    "Salle d'entraînement équipée pour les sports de combat",
+    'Formation aux gestes de premiers secours sur un mannequin',
+    'Participants à une séance de préparation physique'
+  ];
+
+  $('#home').on('backstretch.after', function (event, instance, index) {
+    $(this).find('.backstretch img').attr('alt', imageAlts[index]);
+  }).backstretch(imagePaths, {
+    duration: 5000,
+    fade: 750
+  });
+
+
+  /* Carrousel des citations
+  -----------------------------------------------*/
+  $('#owl-testimonial').owlCarousel({
+    autoPlay: 6000,
+    items: 1,
+    itemsDesktop: [1199, 1],
+    itemsDesktopSmall: [979, 1],
+    itemsTablet: [768, 1],
+    itemsTabletSmall: false,
+    itemsMobile: [479, 1]
+  });
+
+
+  /* Animations à l'apparition
+  -----------------------------------------------*/
+  new WOW({ mobile: false, offset: 50 }).init();
+
+});

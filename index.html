@@ -9,12 +9,12 @@
 			content="Découvrez la S.D.C.S, une discipline complète associant self-défense, combat, secourisme et préparation physique et mentale, sans compétition."
 		/>
 		<meta name="robots" content="index, follow, max-image-preview:large" />
-		<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="canonical" href="https://sdcs-formation.fr/" />
 		<link rel="icon" type="image/webp" href="./images/logo.webp" />
 
 		<link rel="stylesheet" href="css/bootstrap.min.css" />
+		<link rel="stylesheet" href="css/fonts.css" />
 		<link rel="stylesheet" href="css/animate.css" />
 		<link rel="stylesheet" href="css/owl.carousel.css" />
 		<link rel="stylesheet" href="css/style.css" />
@@ -66,7 +66,7 @@
 						"logo": "https://sdcs-formation.fr/images/logo.png",
 						"image": "https://sdcs-formation.fr/images/logo_og_ready.png",
 						"description": "Association proposant une discipline complète associant self-défense, combat, secourisme et préparation physique et mentale.",
-						"email": "kytof17@gmail.com",
+						"email": "contact_sd_wukff@yahoo.com",
 						"telephone": "+33658347807",
 						"founder": { "@type": "Person", "name": "Christophe ERIBON" },
 						"sport": ["Self-défense", "Sports de combat", "Secourisme"],
@@ -80,14 +80,20 @@
 			}
 		</script>
 
-		<!-- Google Font -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,300,600" rel="stylesheet" type="text/css" />
-		<link href="https://fonts.googleapis.com/css?family=Lora:700italic" rel="stylesheet" type="text/css" />
+		<noscript>
+			<style>
+				.preloader {
+					display: none;
+				}
+				.owl-carousel {
+					display: block;
+					overflow: hidden;
+				}
+			</style>
+		</noscript>
 	</head>
 
-	<body data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+	<body data-spy="scroll" data-target=".navbar-collapse" data-offset="60">
 		<div class="preloader">
 			<div class="sk-spinner sk-spinner-pulse"></div>
 		</div>
@@ -98,11 +104,18 @@
 		<div class="navbar navbar-default navbar-fixed-top sticky-navigation" role="navigation">
 			<div class="container">
 				<div class="navbar-header">
-					<div class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+					<button
+						type="button"
+						class="navbar-toggle collapsed"
+						data-toggle="collapse"
+						data-target=".navbar-collapse"
+						aria-expanded="false"
+						aria-label="Menu principal"
+					>
 						<span class="icon icon-bar"></span>
 						<span class="icon icon-bar"></span>
 						<span class="icon icon-bar"></span>
-					</div>
+					</button>
 					<!-- prettier-ignore -->
 					<a href="#home" class="navbar-brand">
 						<img id="logo_nav" src="images/logo-192.webp" height="60" width="60" alt="Logo S.D.C.S" />
@@ -110,12 +123,11 @@
 				</div>
 				<div class="collapse navbar-collapse">
 					<ul class="nav navbar-nav navbar-right main-navigation">
-						<li><a href="#home" class="smoothScroll">Accueil</a></li>
-						<li><a href="#overview" class="smoothScroll">À propos</a></li>
-						<li><a href="#team" class="smoothScroll">Coach</a></li>
-						<li><a href="#inscription" class="smoothScroll">Adhésion</a></li>
-						<!-- <li><a href="#calendar" class="smoothScroll">Calendrier</a></li> -->
-						<li><a href="#contact" class="smoothScroll">Contact</a></li>
+						<li><a href="#home">Accueil</a></li>
+						<li><a href="#overview">À propos</a></li>
+						<li><a href="#team">Coach</a></li>
+						<li><a href="#inscription">Adhésion</a></li>
+						<li><a href="#contact">Contact</a></li>
 					</ul>
 				</div>
 			</div>
@@ -144,10 +156,10 @@
 							S<span>.</span>D<span>.</span>C<span>.</span>S
 						</h1>
 						<!-- prettier-ignore -->
-						<p class="wow fadeInUp bold" height="250px" width="250px" data-wow-delay="0.4s">
+						<p class="wow fadeInUp bold" data-wow-delay="0.4s">
 							SELF<span>.</span>DÉFENSE<span>.</span>COMBAT<span>.</span>SECOURS
 						</p>
-						<a href="#overview" class="wow fadeInUp smoothScroll btn btn-default" data-wow-delay="0.6s">EN SAVOIR PLUS</a>
+						<a href="#overview" class="wow fadeInUp btn btn-default" data-wow-delay="0.6s">EN SAVOIR PLUS</a>
 					</div>
 				</div>
 			</div>
@@ -193,15 +205,15 @@
 								une pratique complète, alliant :
 								<br />
 								<br />
-								- un apprentissage de la self défense et du secourisme,
+								- un apprentissage de la self-défense et du secourisme,
 								<br />
 								- de la pratique du combat,
 								<br />
 								- un développement efficace des capacités physiques et mentales,
 								<br />
-								- une recherche de bien-être et sécurité.
+								- une recherche de bien-être et de sécurité.
 							</p>
-							<a href="#team" class="btn smoothScroll">Qui sommes nous ?</a>
+							<a href="#team" class="btn">Qui sommes-nous ?</a>
 						</div>
 					</div>
 
@@ -300,7 +312,7 @@
 									Remplir et envoyer le formulaire d'adhésion ainsi qu'un certificat médical annuel.
 								</li>
 							</ul>
-							<a href="./pdf/formulaire.pdf" download="formulaire">
+							<a href="./pdf/formulaire.pdf" download="formulaire.pdf">
 								<div class="inscription__action">Télécharger le formulaire</div>
 							</a>
 						</div>
@@ -311,8 +323,7 @@
 							<br />
 							<br />
 							Les documents de l'étape 3 sont à envoyer à l'adresse e-mail
-							<a href="mailto:kytof17@gmail.com">kytof17@gmail.com</a>
-							.
+							<a href="mailto:contact_sd_wukff@yahoo.com">contact_sd_wukff@yahoo.com</a>.
 							<br />
 							Suivre les instructions de l'étape 3 implique que vous déclarez avoir pris connaissance et acceptez le règlement intérieur
 							ainsi que la charte des principes fondamentaux.
@@ -332,56 +343,6 @@
 				</div>
 			</div>
 		</section>
-
-		<!-- =========================
-    Calendar SECTION   
-============================== -->
-		<!-- <section id="calendar" class="parallax-section">
-        <div class="container">
-            <div class="row">
-
-                <div class=" wow fadeInUp col-md-12 col-sm-12 text-center" data-wow-delay="0.5s">
-                    <h2>Calendrier</h2>
-                    <p>Retrouvez dans cette section le détail des prochaines sessions d’entraînement de la
-                        S<span>.</span>D<span>.</span>C<span>.</span>S.<br>Si une des activités vous intéresse,
-                        n'hésitez pas à venir y participer !</p>
-                </div>
-
-                <div class="wow fadeInUp col-md-6 col-sm-12" data-wow-delay="0.5s">
-                    <div class="calendar-thumb" id="case_haut_gauche">
-                        <span class="calendar-date">28 Janvier<br>Dojo École de gendarmerie de Rochefort</span>
-                        <h3 class="calendar-title">Préparation physique</h3>
-                        <h5 id="calendar-author">Spécifique sports de combat</h5>
-                    </div>
-                </div>
-
-                <div class="wow fadeInUp col-md-6 col-sm-12" data-wow-delay="0.9s">
-                    <div class="calendar-thumb" id="case_haut_droite">
-                        <span class="calendar-date">4 Février<br>Dojo École de gendarmerie de Rochefort</span>
-                        <h3 class="calendar-title">Défense au sol</h3>
-                        <h5 id="calendar-author">-</h5>
-                    </div>
-                </div>
-
-                <div class="wow fadeInUp col-md-6 col-sm-12" data-wow-delay="1s">
-                    <div class="calendar-thumb" id="case_bas_gauche">
-                        <span class="calendar-date">11 Février<br>-</span>
-                        <h3 class="calendar-title">Boxe pieds/poings</h3>
-                        <h5 id="calendar-author">-</h5>
-                    </div>
-                </div>
-
-                <div class="wow fadeInUp col-md-6 col-sm-12" data-wow-delay="1.3s">
-                    <div class="calendar-thumb" id="case_bas_droite">
-                        <span class="calendar-date">18 Février<br>Dojo École de gendarmerie de Rochefort</span>
-                        <h3 class="calendar-title">Menaces et agressions au couteau</h3>
-                        <h5 id="calendar-author">Tenue civile</h5>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section> -->
 
 		<!-- =========================
     TESTIMONIAL SECTION   
@@ -437,7 +398,7 @@
 					<div class="wow fadeInUp col-md-4 col-sm-4" data-wow-delay="0.2s">
 						<!-- prettier-ignore -->
 						<h2>
-							à propos de la S<span>.</span>D<span>.</span>C<span>.</span>S
+							À propos de la S<span>.</span>D<span>.</span>C<span>.</span>S
 						</h2>
 						<p>
 							Imaginée et conçue par un ex major de la gendarmerie, la discipline S.D.C.S représente l’expérience et les enseignements
@@ -449,7 +410,7 @@
 						<h2>Contact</h2>
 						<div>
 							<h5>E-mail</h5>
-							<h4><a href="mailto:kytof17@gmail.com">kytof17@gmail.com</a></h4>
+							<h4><a href="mailto:contact_sd_wukff@yahoo.com">contact_sd_wukff<wbr />@yahoo.com</a></h4>
 						</div>
 						<div>
 							<h5>Téléphone</h5>
@@ -458,7 +419,7 @@
 					</div>
 
 					<div class="wow fadeInUp col-md-3 col-sm-4" data-wow-delay="0.6s">
-						<h2>Suivez nous</h2>
+						<h2>Suivez-nous</h2>
 						<ul class="social-icon">
 							<li>
 								<a
@@ -473,7 +434,7 @@
 							</li>
 							<li>
 								<a
-									href="https://www.tiktok.com/@selfdefensesdcs?_t=8WurxEyq8U2&_r=1"
+									href="https://www.tiktok.com/@selfdefensesdcs"
 									target="_blank"
 									aria-label="TikTok de la S.D.C.S"
 								>
@@ -503,7 +464,9 @@
 						<p class="copyright-text">
 							Copyright &copy; S<span>.</span>D<span>.</span>C<span>.</span>S
 							<br />
-							<a href="https://hugoeribon.fr/home" target="_blank">Site par Hugo Eribon</a>
+							<a href="https://hugoeribon.fr/" target="_blank">Site par Hugo Eribon</a>
+							<br />
+							<a href="mentions-legales.html">Mentions légales</a>
 						</p>
 					</div>
 				</div>
@@ -519,41 +482,10 @@
 
 		<!-- Plugins dépendant de jQuery -->
 		<script src="js/jquery.backstretch.min.js"></script>
-		<script src="js/jquery.nav.js"></script>
-		<script src="js/jquery.parallax.js"></script>
 		<script src="js/owl.carousel.min.js"></script>
-		<script src="js/smoothscroll.js"></script>
 		<script src="js/wow.min.js"></script>
 
 		<!-- Script principal, toujours en dernier -->
 		<script src="js/custom.js"></script>
-		<script>
-			(function () {
-				let analyticsLoaded = false;
-
-				function loadAnalytics() {
-					if (analyticsLoaded) return;
-					analyticsLoaded = true;
-					window.dataLayer = window.dataLayer || [];
-					window.gtag = function () {
-						window.dataLayer.push(arguments);
-					};
-					window.gtag("js", new Date());
-					window.gtag("config", "G-J379F8XJM8");
-
-					const script = document.createElement("script");
-					script.async = true;
-					script.src = "https://www.googletagmanager.com/gtag/js?id=G-J379F8XJM8";
-					document.head.appendChild(script);
-				}
-
-				["pointerdown", "keydown", "scroll"].forEach(function (eventName) {
-					window.addEventListener(eventName, loadAnalytics, { once: true, passive: true });
-				});
-				window.addEventListener("load", function () {
-					window.setTimeout(loadAnalytics, 8000);
-				});
-			})();
-		</script>
 	</body>
 </html>
