@@ -26,14 +26,14 @@ Tout push sur `main` met le site en ligne. Le domaine est défini dans le fichie
 | `css/fonts.css`, `fonts/` | Polices hébergées localement |
 | `js/custom.js` | Menu, défilement, diaporama, carrousel et animations |
 | `images/` | Images affichées par le site |
-| `pdf/` | CV, charte, règlement et formulaire d'adhésion |
+| `pdf/` | CV, règlement et formulaire d'adhésion |
 
 Les autres fichiers de `css/` et `js/` sont des bibliothèques externes, à ne pas modifier : jQuery 3.7.1, Bootstrap 3.4.1, Animate.css, Owl Carousel, Backstretch et WOW.
 
 ## Mises à jour courantes
 
 - **Document PDF** : remplacer le fichier dans `pdf/` en gardant le même nom.
-- **E-mail de contact** : le modifier dans `index.html` (données structurées, étape 3 de l'adhésion, pied de page) et dans `mentions-legales.html`. Vérifier aussi le CV.
+- **E-mail de contact** : le modifier dans `index.html` (données structurées, étape 2 de l'adhésion, pied de page) et dans `mentions-legales.html`. Vérifier aussi le CV.
 - **Contenu de la page** : mettre à jour la date `lastmod` dans `sitemap.xml`.
 - **Service externe** (statistiques, vidéo, polices en ligne…) : adapter les mentions légales, qui indiquent que le site ne dépose aucun cookie, et demander le consentement si nécessaire.
 
